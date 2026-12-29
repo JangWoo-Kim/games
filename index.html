@@ -40,7 +40,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-tap-highlight-color:transparent}
-.wrap{max-width:560px;margin:0 auto;padding-inline:12px;padding-block:12px 12px;display:flex;flex-direction:column;gap:12px}
+.wrap{max-width:560px;margin:0 auto;padding-inline:12px;padding-block:10px;display:flex;flex-direction:column;gap:10px}
 header{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .titleRow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 h1,.tag{white-space:nowrap}
@@ -50,16 +50,17 @@ h1 .five{color:var(--accent)}
 .clock{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
 .clock.lunch i{background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 25%,transparent)}
-section{display:flex;flex-direction:column;gap:7px}
+section{display:flex;flex-direction:column;gap:6px}
 h2{font-size:16px;letter-spacing:.04em;color:var(--muted);margin:0;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-a.tile{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 3px 8px;color:inherit;text-decoration:none;text-align:center;position:relative;overflow:hidden;transition:transform .12s ease}
+a.tile{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0;color:inherit;text-decoration:none;text-align:center;position:relative;overflow:hidden;transition:transform .12s ease}
 a.tile:active{transform:scale(.96)}
-a.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
-.thumb{width:44px;height:44px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:2px}
-.name{font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.15;word-break:keep-all;min-height:2.3em;line-height:1.1;display:flex;align-items:center;justify-content:center}
-.sub{font-size:14px;color:var(--muted);line-height:1.3;min-height:2.6em;word-break:keep-all;font-weight:600}
-.pill{font-size:13px;font-weight:800;border-radius:999px;padding:3px 8px;margin-top:2px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb{position:relative;width:100%;aspect-ratio:1;background:var(--c);display:grid;place-items:center;flex:none;overflow:hidden}
+.thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.thumbFallback{font-size:32px;line-height:1}
+.name{padding:6px 6px 0;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.15;letter-spacing:0;word-break:keep-all;text-wrap:balance}
+.sub{padding:0 6px;margin-top:2px;margin-bottom:6px;font-size:14px;color:var(--muted);line-height:1.3;word-break:keep-all;font-weight:600}
+.pill{align-self:center;font-size:13px;line-height:1.25;font-weight:800;border-radius:999px;padding:3px 6px;margin:0 6px 8px;margin-top:auto;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill.done{background:color-mix(in srgb,var(--good) 20%,transparent)}
 .meRow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:2px}
 .rankBtn{font-size:13px;font-weight:800;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap}
@@ -70,8 +71,8 @@ a.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 .guide ol{margin:0;padding-left:20px;line-height:1.8;font-size:15px}
 .guide b{color:var(--ink)}
 .guide .ok{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px;font:800 16px var(--f-body);cursor:pointer}
-footer{color:var(--muted);font-size:14px;line-height:1.5;text-align:center;word-break:keep-all}
-@media (max-width:370px){ .name{font-size:18px} .sub{font-size:13px} .pill{font-size:12px;padding:3px 6px} .thumb{width:40px;height:40px;font-size:22px} h1{font-size:42px} .clock{font-size:11px} }
+footer{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;word-break:keep-all}
+@media (max-width:370px){ .name{font-size:18px} .sub{font-size:13px} .pill{font-size:12px} h1{font-size:42px} .clock{font-size:11px} }
 </style>
 
 <div class="wrap">
@@ -88,13 +89,13 @@ footer{color:var(--muted);font-size:14px;line-height:1.5;text-align:center;word-
     <h2>매일 바뀌는 도전</h2>
     <div class="grid">
       <a class="tile" style="--c:var(--c-tower)" href="https://jangwoo-kim.github.io/games/tower/" target="_top">
-        <div class="thumb">🏗️</div><div class="name">오늘의 탑</div><div class="sub">타이밍 맞춰<br>블록 쌓기</div><span class="pill" id="st-tower">⏱ 1분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">🏗️</span><img src="assets/menu/tower.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">오늘의 탑</div><div class="sub">타이밍 맞춰<br>블록 쌓기</div><span class="pill" id="st-tower">⏱ 1분</span>
       </a>
       <a class="tile" style="--c:var(--c-lunch)" href="https://jangwoo-kim.github.io/games/lunch/" target="_top">
-        <div class="thumb">🍱</div><div class="name">도시락 합치기</div><div class="sub">같은 음식끼리<br>합치기</div><span class="pill" id="st-lunch">⏱ 5분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">🍱</span><img src="assets/menu/lunch.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">도시락 합치기</div><div class="sub">같은 음식끼리<br>합치기</div><span class="pill" id="st-lunch">⏱ 5분</span>
       </a>
       <a class="tile" style="--c:var(--c-hexa)" href="https://jangwoo-kim.github.io/games/hexa/" target="_top">
-        <div class="thumb">💎</div><div class="name">헥사</div><div class="sub">보석 3개<br>맞춰서 펑!</div><span class="pill" id="st-hexa">⏱ 3~5분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">💎</span><img src="assets/menu/hexa.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">헥사</div><div class="sub">보석 3개<br>맞춰서 펑!</div><span class="pill" id="st-hexa">⏱ 3~5분</span>
       </a>
     </div>
   </section>
@@ -103,13 +104,13 @@ footer{color:var(--muted);font-size:14px;line-height:1.5;text-align:center;word-
     <h2>탈출 · 소리 켜면 더 무서워요</h2>
     <div class="grid">
       <a class="tile" style="--c:var(--c-escape)" href="https://jangwoo-kim.github.io/games/escape/" target="_top">
-        <div class="thumb">🚪</div><div class="name">오늘의 방탈출</div><div class="sub">방 4개<br>4단계 탈출</div><span class="pill" id="st-escape">⏱ 5~10분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">🚪</span><img src="assets/menu/escape.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">오늘의 방탈출</div><div class="sub">방 4개<br>4단계 탈출</div><span class="pill" id="st-escape">⏱ 5~10분</span>
       </a>
       <a class="tile" style="--c:var(--c-hall)" href="https://jangwoo-kim.github.io/games/hall/" target="_top">
-        <div class="thumb">👻</div><div class="name">유령의 복도</div><div class="sub">무궁화 꽃이<br>피었습니다</div><span class="pill" id="st-hall">⏱ 2분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">👻</span><img src="assets/menu/hall.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">유령의 복도</div><div class="sub">무궁화 꽃이<br>피었습니다</div><span class="pill" id="st-hall">⏱ 2분</span>
       </a>
       <a class="tile" style="--c:var(--c-run)" href="https://jangwoo-kim.github.io/games/run/" target="_top">
-        <div class="thumb">🏃</div><div class="name">야근 런</div><div class="sub">귀신 피해<br>비상구까지</div><span class="pill" id="st-run">⏱ 1~3분</span>
+        <div class="thumb" aria-hidden="true"><span class="thumbFallback">🏃</span><img src="assets/menu/run.webp" alt="" width="384" height="384" decoding="async" onerror="this.hidden=true"></div><div class="name">야근 런</div><div class="sub">귀신 피해<br>비상구까지</div><span class="pill" id="st-run">⏱ 1~3분</span>
       </a>
     </div>
   </section>
