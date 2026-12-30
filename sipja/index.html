@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>십자추리 - 하루 한 판 십자낱말 퀴즈</title>
+<meta name="description" content="매일 새로운 십자판 한 판! 단서를 보고 낱말 8개를 맞혀 보세요. 설치와 회원가입 없이 무료로 즐기는 십자낱말 퀴즈입니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="십자추리 - 하루 한 판 십자낱말 퀴즈"><meta property="og:description" content="단서는 두 개, 낱말은 여덟 개. 오늘의 십자판을 풀어 보세요!">
+<meta name="theme-color" content="#F6F3E9">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css"><style>
+:root{color-scheme:light;--bg:#F6F3E9;--ink:#203B50;--card:#FFFFFF;--soft:#EEF1EC;--accent:#F3C35B;--on:#FFFFFF;--muted:#526875;--line:#E3DDD0;--gold:#D99A2C;--text:Pretendard,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 var(--text);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:480px;margin:auto;padding:22px 18px 36px}
+h1,h2,p{margin:0}h1{font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.15}h2{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.3}
+button,input{font:700 17px var(--text);color:var(--ink);min-height:48px;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:12px 14px;touch-action:manipulation}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:not(:disabled):active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}header p{font-size:14px;color:var(--muted);margin-top:5px}
+
+.case{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:12px 15px;display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.cat{width:112px;height:112px;flex:none;display:block}
+.case-info{flex:1}.case-kicker{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.25px}.case h2{font-size:20px;margin:3px 0 5px}.lens{font-size:26px;font-weight:800;letter-spacing:3px;line-height:1.3;overflow-wrap:anywhere}.length{font-size:13px;color:var(--muted);margin-top:3px}
+.progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress strong{font-size:16px}.progress span{font-size:14px;font-weight:700;color:var(--muted)}
+#clues{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+#clues li{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 13px;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;line-height:1.6;font-size:18px}
+#clues b{display:flex;align-items:center;justify-content:center;border-radius:9px;width:30px;height:30px;background:var(--accent);color:var(--ink);font-size:14px;line-height:1}
+#clues .off{background:var(--soft);color:var(--muted);font-size:14px;align-items:center;padding:8px 13px}#clues .off b{background:#DEE4E0;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr auto;gap:8px}input{width:100%;min-height:54px;font-weight:500;font-size:18px}input::placeholder{color:#77858A}#ok{background:var(--ink);color:var(--on);border-color:var(--ink);padding-inline:19px}
+#more{width:100%;margin-top:9px;background:transparent;color:var(--ink);font-weight:650}#msg{font-size:14px;color:var(--muted);min-height:23px;margin:10px 0 0;font-weight:650;text-align:center}
+#end{margin-top:4px}#end p{font-size:15px;color:var(--muted)}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 16px 21px;text-align:center;box-shadow:0 6px 20px #203B500A}
+.result-cat{width:126px;height:126px;display:block;margin:5px auto 0}.result-case{font-size:13px;color:var(--muted);font-weight:700}
+.result-brand{font-size:26px;font-weight:800;letter-spacing:-1px}.result-stars{display:flex;justify-content:center;gap:10px;margin:9px 0 12px}.result-stars svg{width:48px;height:48px}
+.result-card h2{font-size:27px;margin-bottom:5px}.result-card .result-cta{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;color:var(--ink);font-weight:700}
+.explain{margin-top:12px;padding:14px 15px;border:1px solid var(--line);background:var(--card);border-radius:15px}.explain strong{display:block;font-size:18px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#shareNative{background:var(--accent);border-color:var(--accent);font-weight:750}#share{font-weight:700}#next{background:var(--ink);color:white;border-color:var(--ink);width:100%;margin-top:10px}#again{width:100%;margin-top:8px}
+#pic{margin:12px 0 0;text-align:center;font-size:14px;color:var(--muted)}#pic img{display:block;width:100%;max-width:320px;margin:8px auto 0;border-radius:17px;border:1px solid var(--line)}
+.rating{margin-top:19px}.rating p{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}#rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#rate button{font-size:15px;padding:9px 4px}#rate [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--muted);font-size:14px}footer p{margin:7px 0 10px;font-size:14px;color:var(--muted)}footer button{width:100%;margin:4px 0;font-size:14px}
+#out{width:100%;min-height:140px;font:14px/1.6 var(--text);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;margin-top:9px}
+@media(max-width:360px){main{padding:15px 12px 28px}.cat{width:94px;height:94px}#clues li{padding:10px;font-size:17px}#ok{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{margin-bottom:12px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top .cat{width:72px;height:72px}.top p{font-size:15px;color:var(--muted)}
+#board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 14px}
+#board button{aspect-ratio:1;min-height:0;padding:0;border-radius:9px;font-size:22px;font-weight:800;border:1.5px solid #C9D2CD;position:relative;overflow:hidden}
+#board button.on{background:#F3C35B;border:3px solid #8D5B1A}#board button.full{background:#D8E9E3;border-color:#8CBDB2}#board button.hint{background:#FFF3D2;border-color:#D99A2C}
+#board button.hint::after{content:"";position:absolute;top:0;right:0;border:solid transparent;border-width:0 0 11px 11px;border-right:0;width:11px;height:11px;background:#D99A2C;clip-path:polygon(0 0,100% 0,100% 100%);border:0}
+#board button.on.full,#board button.on.hint{border-color:#8D5B1A}
+#board.win button{animation:pop .5s calc(var(--n)*35ms) both}@keyframes pop{0%{transform:none}45%{transform:scale(1.14);background:#F3C35B}100%{transform:none}}
+.happy{display:block;width:150px;height:150px;margin:0 auto}.win .happy{animation:hop .6s .35s both}@keyframes hop{0%{transform:translateY(26px) scale(.85);opacity:0}60%{transform:translateY(-8px)}100%{transform:none;opacity:1}}
+#shareNative{background:var(--accent)}#share{width:100%;margin-top:8px}.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.stat b{background:var(--bg);border-radius:11px;padding:10px 4px}
+#pic{margin:12px 0 0;text-align:center;font-size:14px;color:var(--muted)}#pic img{display:block;width:100%;max-width:340px;margin:8px auto 0;border-radius:18px}#board i{aspect-ratio:1}
+#clue{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:6px;margin-bottom:8px;text-align:center}
+
+#clue button{padding:0;border:0;background:var(--soft);font-size:20px}#clue strong{font-size:16px}#clues{margin-bottom:10px}#clues .off{padding:0}#clues .off button{grid-column:1/-1;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;text-align:left;border:0;background:none;font-size:15px;color:var(--ink);min-height:48px;padding:6px 13px}
+#soon{margin-top:16px;text-align:center;font-weight:700;color:var(--muted);font-size:15px}
+#again{margin-top:0}
+.fin{text-align:center;padding:20px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px}.fin p{margin-top:6px;color:var(--muted);font-size:15px}.fin .st{font-size:38px;line-height:1.2;color:var(--gold)}
+</style></head><body><main>
+<header><div><h1>십자추리</h1><p>하루 한 판, 단서로 채우는 십자판</p></div></header>
+<div class="top" id="top"><svg class="cat" viewBox="0 0 320 320" role="img" aria-label="고양이 탐정 루리"><g stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="148" cy="281" rx="105" ry="10" fill="#172D43" opacity=".09"/>
+  
+  <path d="M193 246C247 267 274 238 252 203" fill="none" stroke="#203B50" stroke-width="23"/>
+  <path d="M193 246C247 267 274 238 252 203" fill="none" stroke="#344D63" stroke-width="11"/>
+  
+  <path d="M86 180Q52 219 64 266Q111 293 204 266Q214 220 175 181Z" fill="#203B50"/>
+  <path d="M100 219Q135 197 170 219L177 272Q136 284 94 272Z" fill="#344D63"/>
+  
+  <path d="M66 75 55 29Q54 22 62 25L110 56Q136 48 161 56L211 24Q218 20 217 30L207 84Q228 104 225 136Q221 189 142 196Q63 195 53 145Q46 108 66 75Z" fill="#203B50"/>
+  <path d="M71 43 100 65 76 82Z" fill="#DDA891"/>
+  <path d="m201 44-30 22 25 18Z" fill="#DDA891"/>
+  <path d="M116 63q18-5 35 0L139 82Z" fill="#687F91"/>
+  <ellipse cx="91" cy="119" rx="16" ry="20" fill="#FFF9EA"/>
+  <ellipse cx="170" cy="119" rx="16" ry="20" fill="#FFF9EA"/>
+  <ellipse cx="96" cy="122" rx="6.5" ry="11" fill="#203B50"/>
+  <ellipse cx="175" cy="122" rx="6.5" ry="11" fill="#203B50"/>
+  <circle cx="98" cy="118" r="2.5" fill="#FFFFFF"/>
+  <circle cx="177" cy="118" r="2.5" fill="#FFFFFF"/>
+  <path d="M114 149Q137 133 160 149Q171 168 137 173Q105 170 114 149Z" fill="#FFF9EA"/>
+  <path d="M128 148Q136 144 144 148L136 155Z" fill="#C57A61"/>
+  <path d="M136 155v5m0 0q-5 5-10 0m10 0q5 5 10 0" fill="none" stroke="#203B50" stroke-width="2.4"/>
+  <path d="M66 148 45 144M66 158 43 161M200 149 221 145M200 159 223 163" stroke="#687F91" stroke-width="3"/>
+  
+  <path d="M86 183Q139 207 190 181L198 195Q142 224 79 198Z" fill="#F3C35B"/>
+  <path d="M156 203 182 200 196 239 173 230 162 243Z" fill="#D99A2C"/>
+  <circle cx="169" cy="204" r="11" fill="#F3C35B" stroke="#D99A2C" stroke-width="3"/>
+  
+  <path d="M208 192 177 242" stroke="#203B50" stroke-width="23"/>
+  <path d="M208 192 177 242" stroke="#D99A2C" stroke-width="12"/>
+  <circle cx="227" cy="150" r="49" fill="#203B50"/>
+  <circle cx="227" cy="150" r="39" fill="#CFE8E2" stroke="#F3C35B" stroke-width="5"/>
+  <path d="M204 137q7-15 22-18" fill="none" stroke="#FFFFFF" stroke-width="6" opacity=".9"/>
+  <path d="M245 172q-5 4-10 5" fill="none" stroke="#8CBDB2" stroke-width="4"/>
+  <ellipse cx="183" cy="231" rx="17" ry="14" transform="rotate(-24 183 231)" fill="#344D63"/>
+  <path d="m176 230 6 7m1-10 6 7" stroke="#687F91" stroke-width="2.3"/>
+  
+  <path d="M264 64v22m-11-11h22M282 100v12m-6-6h12" stroke="#D99A2C" stroke-width="3"/>
+</g>
+</svg><div><h2 id="ti"></h2><p id="sub"></p></div></div>
+<div id="board" role="group" aria-label="십자판"></div>
+<section id="play"><div id="clue"><button id="prev" type="button" aria-label="이전 낱말">‹</button><strong id="cw"></strong><button id="fwd" type="button" aria-label="다음 낱말">›</button></div>
+<ol id="clues"></ol>
+<form id="form"><input id="guess" aria-label="정답 입력" placeholder="정답을 입력하세요" autocomplete="off" maxlength="20"><button id="ok">확인</button></form><button id="more" type="button"></button></section>
+<p id="msg" role="status"></p>
+<section id="end" hidden><div class="fin"><svg class="happy" xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="십자판을 완성하고 기뻐하는 고양이 탐정 루리"><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="148" cy="281" rx="105" ry="10" fill="#172D43" opacity=".09"/><path d="M193 246C247 267 274 238 252 203" fill="none" stroke="#203B50" stroke-width="23"/><path d="M193 246C247 267 274 238 252 203" fill="none" stroke="#344D63" stroke-width="11"/><path d="M86 180Q52 219 64 266Q111 293 204 266Q214 220 175 181Z" fill="#203B50"/><path d="M100 219Q135 197 170 219L177 272Q136 284 94 272Z" fill="#344D63"/><path d="M66 75 55 29Q54 22 62 25L110 56Q136 48 161 56L211 24Q218 20 217 30L207 84Q228 104 225 136Q221 189 142 196Q63 195 53 145Q46 108 66 75Z" fill="#203B50"/><path d="M71 43 100 65 76 82Z" fill="#DDA891"/><path d="m201 44-30 22 25 18Z" fill="#DDA891"/><path d="M116 63q18-5 35 0L139 82Z" fill="#687F91"/><path d="M76 124q15-23 30 0M155 124q15-23 30 0" fill="none" stroke="#FFF9EA" stroke-width="7.5"/><path d="M77 149q9 4 17 0M166 149q9 4 17 0" fill="none" stroke="#DDA891" stroke-width="4" opacity=".9"/><path d="M114 149Q137 133 160 149Q171 168 137 173Q105 170 114 149Z" fill="#FFF9EA"/><path d="M128 148Q136 144 144 148L136 155Z" fill="#C57A61"/><path d="M125 158Q136 164 147 158Q145 174 136 174Q127 174 125 158Z" fill="#203B50"/><path d="M130 169Q136 164 142 169Q136 175 130 169Z" fill="#DDA891"/><path d="M66 148 45 144M66 158 43 161M200 149 221 145M200 159 223 163" stroke="#687F91" stroke-width="3"/><path d="M86 183Q139 207 190 181L198 195Q142 224 79 198Z" fill="#F3C35B"/><path d="M156 203 182 200 196 239 173 230 162 243Z" fill="#D99A2C"/><circle cx="169" cy="204" r="11" fill="#F3C35B" stroke="#D99A2C" stroke-width="3"/><path d="M208 192 177 242" stroke="#203B50" stroke-width="23"/><path d="M208 192 177 242" stroke="#D99A2C" stroke-width="12"/><circle cx="227" cy="150" r="49" fill="#203B50"/><circle cx="227" cy="150" r="39" fill="#CFE8E2" stroke="#F3C35B" stroke-width="5"/><path d="M204 137q7-15 22-18" fill="none" stroke="#FFFFFF" stroke-width="6" opacity=".9"/><path d="M245 172q-5 4-10 5" fill="none" stroke="#8CBDB2" stroke-width="4"/><ellipse cx="183" cy="231" rx="17" ry="14" transform="rotate(-24 183 231)" fill="#344D63"/><path d="m176 230 6 7m1-10 6 7" stroke="#687F91" stroke-width="2.3"/><path d="M267 36l5 12 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#F3C35B" stroke="#D99A2C" stroke-width="2"/><path d="M25 84v21m-10-10h20M290 102v12m-6-6h12" stroke="#D99A2C" stroke-width="3.4"/><path d="m32 43 7-9m246 51 9-5m-25 153 9 5" stroke="#8CBDB2" stroke-width="4.5"/><circle cx="23" cy="127" r="3.5" fill="#DDA891"/><circle cx="294" cy="135" r="3.5" fill="#F3C35B"/></g></svg><h2>오늘의 사건 해결!</h2><div class="st" id="st"></div><div class="stat"><b id="tm"></b><b id="hn"></b></div></div>
+<div class="row"><button id="shareNative" type="button">결과 공유</button><button id="again" type="button">다시 풀기</button></div><figure id="pic" hidden><figcaption>이미지를 길게 눌러 저장한 뒤 카카오톡에 올려 보세요.</figcaption><img id="picImg" alt="십자추리 결과 이미지"></figure><button id="share" type="button">결과 글로 복사</button><p id="soon"></p></section>
+<textarea id="out" aria-label="복사할 내용" readonly hidden></textarea></main>
+<script>
+{
+// 판 데이터: [정답, 세로 위치, 가로 위치, 방향(H 가로, V 세로), 첫 단서, 둘째 단서, 함께 인정할 답]
+const B=[[
+['지도',0,0,'H','한 번 펼치면 처음 접혀 있던 대로 다시 접기 어렵다.','길을 찾을 때 본다. 요즘은 휴대폰에 들어 있다.'],
+['도시락',0,1,'V','소풍날에는 목적지보다 이것이 더 기다려졌다.','집에서 싸 가서 점심에 먹는다.'],
+['무지개',0,3,'V','사진으로 찍으면 눈으로 본 것보다 늘 흐리다.','비가 갠 하늘에 일곱 빛깔로 뜬다.'],
+['시험지',1,1,'H','이것을 나눠 주기 시작하면 교실이 조용해진다.','문제가 적혀 있고, 나중에 점수가 매겨진다.'],
+['잔소리',0,5,'V','하는 사람은 한 번 했다 하고, 듣는 사람은 백 번 들었다고 한다.','다 너 잘되라고 하는 말이라지만 듣기는 싫다.'],
+['소파',1,5,'H','앉으려고 샀는데 어느새 바닥에 앉아 등받이로 쓴다.','거실에 놓는 길고 푹신한 의자다.',['쇼파']],
+['개구리',2,3,'H','어릴 때 모습을 보면 같은 가족인 줄 모른다.','올챙이가 자라면 이것이 된다.'],
+['구두',2,4,'V','새것일수록 발뒤꿈치를 괴롭힌다.','정장을 입을 때 신는다.']],[
+['기차',0,2,'V','창밖을 보겠다고 창가에 앉아 놓고 금세 잠든다.','칙칙폭폭, 철길 위를 달린다.',['열차']],
+['주차장',1,1,'H','볼일을 마치고 돌아오면 어디였는지 기억나지 않는다.','차를 세워 두는 곳이다.'],
+['주머니',1,1,'V','작년 겨울옷에서 뜻밖의 돈을 꺼내 준다.','옷에 달려 있어 손이나 물건을 넣는다.',['호주머니']],
+['장화',1,3,'V','이것만 신으면 물웅덩이를 피하지 않고 찾아다닌다.','비 오는 날 신는 목이 긴 신발이다.'],
+['화분',2,3,'H','목말라도 탈이 나고, 물을 너무 줘도 탈이 난다.','흙을 담아 식물을 키우는 그릇이다.'],
+['분수',2,4,'V','여름이면 아이들은 뛰어들고 어른들은 가방을 지킨다.','공원에서 물을 위로 뿜는다.'],
+['수박',3,4,'H','전문가처럼 두드려 보지만, 사실 소리의 뜻은 잘 모른다.','초록 줄무늬 속이 빨간 여름 과일이다.'],
+['틀니',3,0,'H','밤이 되면 입이 아니라 물컵에서 쉰다.','빠진 이를 대신해 끼운다.',['의치']]],[
+['고양이',0,0,'H','비싼 장난감을 사 줬더니, 그것이 들어 있던 상자를 더 좋아한다.','"야옹" 하고 운다.'],
+['이발소',0,2,'V','"조금만요"라고 했는데 조금이 아니었던 적이 있다.','빨강, 파랑, 하양 줄무늬 기둥이 빙글빙글 돈다.'],
+['소화기',2,2,'H','늘 같은 자리에 서 있지만, 쓸 일이 없기를 모두가 바란다.','빨간 통에 담겨 있다가 작은 불을 끈다.'],
+['일기예보',1,4,'V','틀리면 원망을 듣고, 맞으면 아무도 칭찬하지 않는다.','뉴스 끝에 내일 날씨를 알려 준다.',['날씨예보','기상예보']],
+['횡단보도',4,2,'H','어릴 때 하얀 줄만 밟고 지나가려 애쓴 적이 있다.','초록불이 켜지면 길을 건너는 곳이다.',['건널목']],
+['고구마',0,0,'V','답답한 이야기를 들으면 사람들이 내 이름을 말한다.','겨울에 구우면 노랗고 달콤하다.',['군고구마']],
+['일요일',1,4,'H','저녁이 되면 괜히 마음이 무거워진다.','토요일 다음 날이다.',['주일']],
+['생일',0,6,'V','나이 먹기는 싫은데 축하는 받고 싶은 날이다.','케이크에 촛불을 켜고 노래를 부른다.',['생신']]],[
+['수영장',0,2,'H','들어갈 때도 춥다고 하고, 나올 때도 춥다고 한다.','물안경을 쓰고 헤엄치는 곳이다.',['풀장']],
+['장바구니',0,4,'V','하나만 사러 갔는데 어느새 가득 차 있다.','마트에서 살 물건을 담는다.'],
+['바나나',1,4,'H','사 온 날은 덜 익었더니, 잠깐 잊은 사이 까맣게 되어 있다.','껍질을 벗겨 먹는 노랗고 길쭉한 과일이다.'],
+['수도꼭지',0,2,'V','분명히 잠갔는데 조용한 밤이 되면 똑똑 소리를 낸다.','돌리거나 올리면 물이 나온다.'],
+['건전지',3,0,'H','다 쓴 줄 알고 뺐다가, 다시 넣으면 조금 더 버티기도 한다.','리모컨이나 벽시계 뒤에 넣는다.',['배터리']],
+['나비',1,6,'V','다가가면 날아가고, 포기하면 근처에 와 앉는다.','날개를 팔랑이며 꽃을 찾아다닌다.'],
+['수건',2,0,'V','누구의 돌잔치였는지 모르는데 우리 집에서 몇 년째 쓰고 있다.','씻고 나서 물기를 닦는다.',['타월','타올']],
+['파도',1,1,'H','모래에 적어 둔 이름을 말없이 지우고 간다.','바다에서 쉬지 않고 밀려왔다 밀려간다.']],[
+['면도기',1,0,'H','하루만 안 만나도 턱에 티가 난다.','수염을 깎을 때 쓴다.'],
+['모기',0,2,'V','불을 켜면 사라지고, 불을 끄면 귀 옆에 와 있다.','여름밤에 피를 빨고 가려움을 남긴다.'],
+['도장',1,1,'V','중요한 서류를 내러 간 날, 하필 이것만 집에 두고 온다.','이름이 새겨져 있고 인주를 묻혀 찍는다.'],
+['라면',0,0,'V','안 먹겠다던 사람도 냄새를 맡으면 "한 입만"이라고 한다.','끓는 물에 면과 스프를 넣는다.'],
+['모래시계',0,2,'H','할 일을 다 마치면 거꾸로 뒤집힌다.','유리 안의 고운 알갱이가 다 떨어지면 시간이 끝난다.'],
+['계산기',0,5,'V','쉬운 덧셈도 이것으로 한 번 더 확인해야 마음이 놓인다.','숫자와 더하기, 빼기 단추가 있다.'],
+['재채기',2,3,'H','나올 듯 말 듯 하다가 안 나오면 더 답답하다.','코가 간질간질하다가 "에취!" 하고 터진다.'],
+['산책',1,5,'H','강아지 앞에서 이 말을 함부로 꺼내면 안 된다.','바람을 쐬며 천천히 걷는 일이다.']],[
+['정수기',1,2,'H','회사에서 이 앞에 사람이 모이면 수다가 시작된다.','물을 걸러 찬물과 더운물을 준다.'],
+['일기장',0,4,'V','1월에는 빽빽한데 2월부터는 하얗다.','하루에 있었던 일을 적는 공책이다.',['다이어리']],
+['이정표',0,2,'V','낯선 길에서 만나면 사람보다 반갑다.','목적지의 방향과 거리를 길가에서 알려 준다.'],
+['장독대',2,4,'H','숨바꼭질할 때 숨기 좋았지만, 여기서 뛰면 크게 혼났다.','된장과 고추장을 담은 독을 모아 두는 곳이다.'],
+['떡볶이',0,0,'H','맵다고 물을 마시면서도 손은 멈추지 않는다.','고추장 양념에 어묵과 함께 졸여 먹는 분식이다.'],
+['이름표',2,0,'H','처음 만난 사람의 얼굴보다 가슴 쪽을 먼저 보게 만든다.','내가 누구인지 적어 옷에 단다.',['명찰']],
+['이마',2,0,'V','아프다고 하면 가장 먼저 남의 손이 올라온다.','눈썹과 머리카락 사이에 있다.'],
+['대문',2,6,'V','잠갔는지 기억나지 않아 가던 길을 되돌아오게 한다.','마당 있는 집의 입구에 서 있다.']],[
+['배터리',3,0,'H','1퍼센트 남았을 때부터 의외로 오래 버티는 것 같다.','휴대폰을 쓰면 줄어들고, 충전하면 찬다.',['밧데리','건전지']],
+['항아리',1,2,'V','뚜껑을 열기 전에는 속에 무엇이 들었는지 냄새로 짐작한다.','배가 불룩하고, 장이나 김치를 담는다.'],
+['어항',1,1,'H','볼 만한 줄거리도 없는데 멍하니 들여다보게 된다.','물고기를 키우는 유리 그릇이다.',['수조']],
+['아이스크림',2,2,'H','아껴 먹고 싶은데 서두르게 만든다.','차갑고 달콤하며, 가만두면 녹는다.'],
+['트림',1,6,'V','시원하게 나왔는데 주위가 조용하면 민망하다.','탄산음료를 마시면 "꺼억" 하고 나온다.'],
+['마스크',1,4,'V','벗은 얼굴을 처음 보고 상상과 달라 놀란 적이 있다.','입과 코를 가려 준다.'],
+['문어',0,1,'V','머리처럼 보이는 곳이 사실은 몸통이다.','다리가 여덟 개인 바다 동물이다.'],
+['소문',0,0,'H','"너만 알고 있어"라는 말과 함께 모두가 알게 된다.','사실인지 모른 채 입에서 입으로 퍼지는 이야기다.']],[
+['지렁이',2,4,'H','비가 오면 왜 길 위까지 나왔는지 걱정하게 된다.','흙 속에 살며 길쭉한 몸으로 꿈틀거린다.'],
+['반지',1,4,'V','손이 부은 날에는 들어가기만 하고 나오지 않는다.','약속의 표시로 손가락에 낀다.'],
+['엉덩이',0,6,'V','의자에 오래 앉으면 가장 먼저 불평한다.','병원에서 주사를 맞을 때 긴장하는 곳이다.',['궁둥이','궁뎅이']],
+['나침반',1,2,'H','아무리 돌려도 고집스럽게 한쪽만 가리킨다.','바늘이 북쪽을 알려 준다.'],
+['소나기',0,2,'V','편의점에서 우산을 사자마자 그친다.','갑자기 세차게 쏟아졌다가 금방 그치는 비다.'],
+['새치기',2,0,'H','한 사람이 하면 줄 선 모두가 한마음으로 화를 낸다.','순서를 어기고 남의 앞에 끼어드는 일이다.'],
+['휴게소',0,0,'H','배가 고프지 않아도 호두과자나 통감자를 사게 된다.','고속도로에서 잠시 쉬어 가는 곳이다.'],
+['치약',2,1,'V','다 쓴 줄 알았는데 힘껏 누르면 사흘은 더 나온다.','칫솔에 짜서 쓴다.']],[
+['이쑤시개',2,1,'H','식당을 나설 때 하나씩 집어 들게 된다.','고기를 먹고 나서 잇새에 낀 것을 뺀다.'],
+['마이크',1,1,'V','노래방에서 한 번 잡으면 놓지 않는 사람이 있다.','목소리를 크게 들리게 해 준다.'],
+['지우개',0,4,'V','끝까지 다 쓴 사람보다 잃어버린 사람이 훨씬 많다.','연필로 쓴 글씨를 없앤다.'],
+['강아지',0,2,'H','5분 만에 돌아와도 5년 만에 만난 것처럼 반긴다.','"멍멍" 짖으며 꼬리를 흔든다.',['멍멍이']],
+['도마',1,0,'H','평생 칼을 맞으면서도 부엌을 떠나지 않는다.','재료를 썰 때 밑에 받친다.'],
+['시계',2,3,'V','약속에 늦은 날에는 유난히 빨리 가는 것 같다.','바늘이나 숫자로 시간을 알려 준다.'],
+['우체통',1,4,'H','입은 있는데 말이 없고, 먹은 것은 모두 남에게 준다.','길가에 서서 편지를 받는 빨간 상자다.'],
+['두통',0,6,'V','걱정이 많은 날이면 부르지 않아도 찾아온다.','머리가 지끈지끈 아픈 것이다.']],[
+['고무줄',0,2,'H','평소에는 굴러다니더니, 필요할 때는 하나도 없다.','잡아당기면 늘어났다가 다시 줄어든다.'],
+['줄다리기',0,4,'V','뒤로 가면 이기고, 앞으로 가면 진다.','운동회에서 두 편이 "영차" 하며 서로 당긴다.'],
+['기억',3,4,'H','잠들기 직전이면 창피했던 것만 골라서 떠오른다.','지난 일을 잊지 않고 머릿속에 담아 둔 것이다.',['추억']],
+['다람쥐',1,4,'H','먹이를 숨겨 둔 곳을 잊어서 숲에 나무가 자라기도 한다.','볼에 도토리를 가득 넣는, 줄무늬 있는 작은 동물이다.'],
+['고드름',0,2,'V','아래로 갈수록 키가 큰다.','겨울에 처마 끝에 매달린 얼음이다.'],
+['심부름',2,0,'H','잔돈은 가지라는 말을 들으면 발걸음이 빨라진다.','남이 시킨 일을 대신 하고 오는 것이다.'],
+['점심',1,0,'V','오전 내내 이것을 무엇으로 할지가 가장 큰 고민이다.','아침과 저녁 사이에 먹는다.'],
+['부채',2,1,'V','시원해지려고 흔드는데 팔은 점점 더워진다.','손으로 흔들어 바람을 일으킨다.']]
+].map(b=>b.map(([a,r,c,d,k1,k2,ok=[]])=>({a,ok,k1,k2,d,cells:[...a].map((ch,i)=>({ch,id:d==='H'?`${r}-${c+i}`:`${r+i}-${c}`}))})));
+const M=B.map(b=>{const m={};b.forEach((q,i)=>q.cells.forEach(({ch,id})=>{(m[id]??={ch,w:[]}).w.push(i)}));return m});
+// ===== 운영 설정 =====
+// START: 001판이 나오는 날짜(한국 시간). 매일 0시에 다음 판으로 넘어가고, 마지막 판 다음에는 1판부터 다시 나온다
+const START='2027-01-01';
+// GAME_URL: 비워 두면 이 파일이 올라간 주소를 자동으로 쓴다. 블로그 글 주소로 안내하고 싶을 때만 적는다
+const GAME_URL='';
+const DAY=864e5,today=()=>Math.floor((Date.now()+9*36e5)/DAY),numOf=d=>Math.max(1,d-Date.parse(START)/DAY+1),pad=v=>String(v).padStart(2,'0');
+const LINK=GAME_URL||(/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):''),URL_TEXT=decodeURI(LINK).replace(/^https?:\/\//,'').replace(/\/$/,'');
+const $=i=>document.getElementById(i),KEY='sipja-daily',norm=s=>s.normalize('NFC').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+const same={'ᅦ':'ᅢ','ᅨ':'ᅤ','ᅬ':'ᅫ','ᅰ':'ᅫ'},jamo=s=>[...norm(s).normalize('NFD')].map(c=>same[c]||c);
+function dist(a,b){let p=b.map((_,j)=>j+1);p.unshift(0);for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(p[j]+1,n[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=n}return p[b.length]}
+function judge(v,q){const all=[q.a,...q.ok];if(all.some(a=>norm(a)===norm(v)))return 'ok';let near=false;for(const a of all){const d=dist(jamo(v),jamo(a));if(d===0||(d===1&&norm(a).length>2))return 'typo';if(d===1)near=true}return near?'near':'no'}
+const one=()=>({ok:[],k2:[],open:[],sel:0,t0:0,t1:0,h:0}),fresh=()=>({day:today(),p:one()});
+let S=fresh(),msg='';
+const num=()=>numOf(S.day),idx=()=>(num()-1)%B.length,no3=()=>String(num()).padStart(3,'0'),dateText=()=>{const d=new Date(S.day*DAY);return `${d.getUTCFullYear()}.${pad(d.getUTCMonth()+1)}.${pad(d.getUTCDate())}`};
+const P=()=>S.p,Q=()=>B[idx()],seen=(id,p=P(),m=M[idx()])=>p.open.includes(id)||m[id].w.some(i=>p.ok.includes(i));
+const left=()=>Q().map((_,i)=>i).filter(i=>!P().ok.includes(i)),used=p=>p.k2.length+p.open.length,stars=p=>used(p)<=3?3:used(p)<=6?2:1,bars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const time=p=>{const s=Math.round((p.t1-p.t0)/1000);return s<60?`${s}초`:`${Math.floor(s/60)}분 ${s%60}초`};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function settle(){const p=P();let ch=true;while(ch){ch=false;for(const i of left())if(Q()[i].cells.every(x=>seen(x.id))){p.ok.push(i);ch=true}}
+ const L=left();if(!L.length){p.t1||=Date.now()}else if(!L.includes(p.sel)){const n=i=>Q()[i].cells.filter(x=>seen(x.id)).length/Q()[i].a.length;p.sel=L.reduce((a,b)=>n(b)>n(a)?b:a)}}
+function draw(){
+ const p=P(),L=left(),done=!L.length,q=Q()[p.sel],on=done?[]:q.cells.map(x=>x.id),m=M[idx()];
+ const rows=Math.max(...Object.keys(m).map(x=>+x.split('-')[0]))+1;
+ let h='';for(let r=0;r<rows;r++)for(let c=0;c<7;c++){const id=`${r}-${c}`,x=m[id];h+=x?`<button type="button" data-id="${id}" style="--n:${r+c}" class="${on.includes(id)?'on':''} ${p.open.includes(id)?'hint':seen(id)?'full':''}" aria-label="${seen(id)?x.ch:'빈칸'}">${seen(id)?x.ch:''}</button>`:'<i></i>'}
+ $('board').innerHTML=h;
+ $('ti').textContent=`오늘의 십자판 ${no3()}`;$('sub').textContent=done?'낱말 8개를 모두 찾았어요.':`낱말 ${Q().length}개 중 ${p.ok.length}개 해결 · 힌트 ${used(p)}번 사용`;
+ $('top').hidden=done;$('play').hidden=done;$('msg').hidden=done;$('end').hidden=!done;
+ if(!done){const o=p.k2.includes(p.sel);$('cw').textContent=`${q.d==='H'?'가로':'세로'} ${q.a.length}글자`;$('clues').innerHTML=`<li><b>1</b><span id="c1">${q.k1}</span></li>`+(o?`<li><b>2</b><span id="c2">${q.k2}</span></li>`:'<li class="off"><button type="button"><b>2</b><span>눌러서 두 번째 단서 보기</span></button></li>');$('more').textContent=o?'글자 하나 열기':'두 번째 단서 보기';$('msg').textContent=msg||'어떤 낱말부터 풀어도 됩니다. 칸을 눌러 보세요.'}
+ else{$('st').textContent=bars(stars(p));$('tm').textContent=time(p);$('hn').textContent=`힌트 ${used(p)}번`;soon()}
+}
+const soon=()=>{const m=Math.ceil(((S.day+1)*DAY-9*36e5-Date.now())/6e4);$('soon').textContent=m>0?`다음 십자판까지 ${Math.floor(m/60)}시간 ${m%60}분`:''};
+const show=()=>{keep();draw()},clear=()=>{msg='';$('guess').value='';$('out').hidden=true;$('pic').hidden=true;party(false);show()},tick=()=>{P().t0||=Date.now()};
+const party=on=>{$('board').classList.toggle('win',on);$('end').classList.toggle('win',on)},fin=()=>{if(left().length)return;party(true);$('guess').blur();setTimeout(()=>$('end').scrollIntoView({block:'nearest',behavior:'smooth'}),650)};
+const move=d=>{const L=left(),i=L.indexOf(P().sel);P().sel=L[(i+d+L.length)%L.length];msg='';tick();show()};
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('guess').value,p=P();if(!left().length)return;tick();
+ if(!norm(v)){msg='정답을 먼저 입력해 주세요.';draw();return}
+ const j=judge(v,Q()[p.sel]);$('guess').value='';
+ if(j==='near')msg='아주 비슷해요! 글자를 다시 확인해 보세요.';else if(j==='no'){if(p.k2.includes(p.sel))msg='아쉽지만 아니에요. 글자를 열거나 다른 낱말부터 풀어도 돼요.';else{p.k2.push(p.sel);msg='아쉽지만 아니에요. 두 번째 단서가 열렸습니다.'}}
+ else{const a=Q()[p.sel].a;p.ok.push(p.sel);settle();msg=norm(v)===norm(a)?'맞았어요!':`맞았어요! 십자판에는 '${a}'로 적었어요.`;}
+ show();fin()});
+$('more').addEventListener('click',()=>{const p=P();tick();if(!p.k2.includes(p.sel)){p.k2.push(p.sel);msg='두 번째 단서가 열렸습니다.'}else{const x=Q()[p.sel].cells.find(x=>!seen(x.id));p.open.push(x.id);settle();msg='글자 하나를 열었어요.'}show();fin()});
+$('clues').addEventListener('click',e=>{if(e.target.closest('.off button'))$('more').click()});
+$('prev').addEventListener('click',()=>move(-1));$('fwd').addEventListener('click',()=>move(1));
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P(),o=M[idx()][b.dataset.id].w.filter(i=>!p.ok.includes(i));if(o.length){p.sel=o[(o.indexOf(p.sel)+1)%o.length];msg='';tick();show()}});
+$('again').addEventListener('click',()=>{S.p=one();clear();$('board').scrollIntoView({block:'nearest'})});
+async function copy(b,t){const old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();b.textContent='아래 글을 복사하세요'}setTimeout(()=>{b.textContent=old},1800)}
+// 공유 이미지(600x750): 십자판 모양만 그리고 정답 글자는 넣지 않는다
+async function card(){
+ const p=P(),n=stars(p),ids=Object.keys(M[idx()]).map(x=>x.split('-').map(Number)),rows=Math.max(...ids.map(x=>x[0]))+1,g=Math.min(33,132/rows),z=g*.88,x0=300-(7*g-(g-z))/2;
+ const cv=document.createElement('canvas');cv.width=600;cv.height=750;const c=cv.getContext('2d');
+ const box=(x,y,w,h,q,f,k,l)=>{c.beginPath();c.roundRect(x,y,w,h,q);c.fillStyle=f;c.fill();if(k){c.strokeStyle=k;c.lineWidth=l;c.stroke()}};
+ box(0,0,600,750,0,'#F6F3E9');box(28,28,544,694,28,'#FFFFFF','#E3DDD0',2);
+ const art=document.querySelector('.happy').cloneNode(true),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art));await im.decode();c.drawImage(im,225,124,150,150);
+ c.lineJoin='round';for(let k=0;k<3;k++){const q=new Path2D(`M${245+k*55} 269l8 16 18 3-13 12 3 18-16-8-16 8 3-18-13-12 18-3Z`);c.fillStyle=k<n?'#F3C35B':'#E4E3DC';c.strokeStyle=k<n?'#D99A2C':'#B8C1BF';c.lineWidth=2.5;c.fill(q);c.stroke(q)}
+ ids.forEach(([r,q])=>box(x0+q*g,335+r*g,z,z,4,'#D8E9E3','#8CBDB2',1.5));
+ box(91,556,198,55,12,'#F6F3E9');box(311,556,198,55,12,'#F6F3E9');box(91,657,418,39,10,'#EEF1EC');
+ await Promise.race([Promise.all(['800 36px','700 21px','600 17px','500 19px'].map(f=>document.fonts.load(f+' Pretendard','십자추리오늘의판완성!낱말개해결분초힌트번너는몇만에풀수있어?0123456789.· '+URL_TEXT))).catch(()=>{}),new Promise(q=>setTimeout(q,1500))]);
+ c.textAlign='center';const t=(s,x,y,z,w,f='#203B50')=>{c.fillStyle=f;c.font=`${w} ${z}px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif`;c.fillText(s,x,y)};
+ t('십자추리',300,83,36,800);t(`${dateText()} · 오늘의 십자판 ${no3()}`,300,116,19,500,'#526875');
+ t('십자판 완성!',300,502,32,800);t('낱말 8개 해결',300,536,19,500,'#526875');t(time(p),190,591,21,700);t(`힌트 ${used(p)}번`,410,591,21,700);t('너는 힌트 몇 번 만에 풀 수 있어?',300,642,21,700);let fs=17;c.font=`600 ${fs}px Pretendard,sans-serif`;while(fs>11&&c.measureText(URL_TEXT).width>396)c.font=`600 ${--fs}px Pretendard,sans-serif`;t(URL_TEXT||'십자추리',300,683,fs,600,'#526875');
+ return cv}
+$('shareNative').addEventListener('click',async()=>{const k=S.day;let cv;try{cv=await card()}catch{return copy($('share'),shareText())}
+ if(k!==S.day||left().length)return;$('picImg').src=cv.toDataURL('image/png');$('pic').hidden=false;$('pic').scrollIntoView({block:'nearest'});
+ try{const f=new File([await new Promise(q=>cv.toBlob(q,'image/png'))],'sipjachuri.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:shareText()})}catch{}});
+const shareText=()=>{const p=P();return `십자추리 ${no3()} ${bars(stars(p))}\n${time(p)} · 힌트 ${used(p)}번\n너는 힌트 몇 번 만에 풀 수 있어?${LINK?'\n'+LINK:''}`};
+$('share').addEventListener('click',e=>copy(e.currentTarget,shareText()));
+// 자리를 비운 시간은 풀이 시간에서 뺀다
+const pause=()=>{const p=P();if(p.t0&&!p.t1){p.h=Date.now();keep()}},resume=()=>{const p=P();if(p.h){if(p.t0&&!p.t1)p.t0+=Date.now()-p.h;p.h=0}};
+const newDay=()=>{S=fresh();clear()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return pause();if(today()!==S.day)newDay();else{resume();show()}});
+addEventListener('pagehide',pause);
+setInterval(()=>{if(left().length||document.hidden)return;if(today()!==S.day)newDay();else soon()},2e4);
+// 블로그 iframe에 들어갔을 때 바깥 페이지에 내용 높이를 알려 준다
+if(parent!==self){let last=0;const tell=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().height);if(h!==last)parent.postMessage({sipjaHeight:last=h},'*')};new ResizeObserver(tell).observe(document.querySelector('main'));addEventListener('load',()=>{last=0;tell()})}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===S.day&&Array.isArray(s.p?.ok))S={day:s.day,p:{...one(),...s.p}}}catch{}
+resume();draw();
+}
+</script></body></html>
